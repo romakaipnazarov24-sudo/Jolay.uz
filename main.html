@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jolay — múmkinshiligi sheklengen shaxslar hám olardıń shańaraqları ushın Nókis qalası hám barlıq 16 rayondaǵı panduslı orınlardı tabıw, kewilli járdemshi shaqırıw hám úyden turıp ónim/xızmet usınıp tabıs tabıw platforması." />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Jolay — Qaraqalpaqstan Inklyuziv Marshrut hám Járdem Platforması</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-card-soft: #f8fafc;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-glow: rgba(15, 118, 110, 0.24);
+      --accent: #f59e0b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --badge-bg: #dcfce7;
+      --badge-text: #15803d;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.13);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --bg-main: #000000;
+      --bg-surface: #111111;
+      --bg-subtle: #1c1c1c;
+      --bg-card-soft: #161616;
+      --primary: #fbbf24;
+      --primary-hover: #f59e0b;
+      --primary-light: #2d2204;
+      --primary-glow: rgba(251, 191, 36, 0.22);
+      --accent: #38bdf8;
+      --text-main: #ffffff;
+      --text-muted: #e5e7eb;
+      --border: #52525b;
+      --border-strong: #a1a1aa;
+      --badge-bg: #14532d;
+      --badge-text: #86efac;
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-lg: none;
+    }
+
+    body.large-text {
+      --font-scale: 1.24;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-size: 1rem;
+      line-height: 1.62;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease, font-size 0.2s ease;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.high-contrast header {
+      background: rgba(17, 17, 17, 0.98);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 76px;
+      padding: 8px 0;
+      gap: 14px;
+      position: relative;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.32rem;
+      letter-spacing: -0.025em;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 8px 18px var(--primary-glow);
+    }
+
+    body.high-contrast .logo-icon {
+      color: #000000;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      padding: 6px 4px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* A11y Pill Buttons */
+    .a11y-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .a11y-pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .a11y-pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px var(--primary-glow);
+    }
+
+    body.high-contrast .a11y-pill-btn.active {
+      color: #000000;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    body.high-contrast .btn-primary {
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Mobile Header Controls */
+    .mobile-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-menu-btn {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-help-btn {
+      padding: 9px 13px;
+      font-size: 0.84rem;
+    }
+
+    .mobile-drawer-a11y {
+      display: none;
+    }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 102;
+    }
+
+    .nav-backdrop.open {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 54px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.13), transparent 44%),
+        radial-gradient(circle at 10% 88%, rgba(245, 158, 11, 0.08), transparent 42%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(15, 118, 110, 0.15);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.88rem, 3.5vw, 2.9rem);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    /* Stats Row (justify-content: space-around) */
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 22px 10px 6px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-item {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0 6px;
+    }
+
+    .stat-item .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .stat-item p {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin: 0 auto;
+      max-width: 170px;
+    }
+
+    /* Planner Card */
+    .planner-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .planner-card h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .planner-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background: var(--bg-surface);
+    }
+
+    .route-result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      display: none;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .route-result.show {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections & Headers */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 38px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.58rem, 2.9vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      line-height: 1.22;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .filter-chip {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px var(--primary-glow);
+    }
+
+    body.high-contrast .filter-chip.active {
+      color: #000000;
+    }
+
+    .district-filter-select {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .score-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      line-height: 1.36;
+      color: var(--text-main);
+    }
+
+    .card-loc {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .feat-badge {
+      font-size: 0.8rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    /* Volunteer Banner */
+    .volunteer-box {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    body.high-contrast .volunteer-box {
+      background: #141414;
+      border: 2px solid var(--primary);
+    }
+
+    .volunteer-box h2 {
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .volunteer-box p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .volunteer-cta-wrap {
+      text-align: right;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #0f766e;
+      font-size: 0.98rem;
+      padding: 14px 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    body.high-contrast .btn-white {
+      background: var(--primary);
+      color: #000000;
+    }
+
+    .btn-white:hover {
+      background: #f0fdfa;
+      transform: translateY(-1px);
+    }
+
+    /* Artisan / Income Price */
+    .card-footer-action {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .artisan-price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      width: 100%;
+      max-width: 490px;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-weight: 600;
+      font-size: 0.94rem;
+      max-width: min(90vw, 380px);
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      z-index: 1000;
+      border-left: 4px solid #14b8a6;
+    }
+
+    body.high-contrast .toast {
+      background: #18181b;
+      border: 1px solid var(--primary);
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Tablet & Smaller Desktop */
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .volunteer-box {
+        grid-template-columns: 1fr;
+      }
+
+      .volunteer-cta-wrap {
+        text-align: left;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      nav a,
+      .a11y-pill-btn,
+      .btn {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+      }
+    }
+
+    /* Mobile Media (<= 768px) */
+    @media (max-width: 768px) {
+      .mobile-actions {
+        display: flex;
+      }
+
+      nav .desktop-only-control {
+        display: none;
+      }
+
+      .mobile-drawer-a11y {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        padding-bottom: 14px;
+        margin-bottom: 6px;
+        border-bottom: 1.5px solid var(--border);
+      }
+
+      .mobile-drawer-a11y .a11y-pill-btn {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 11px 14px;
+        font-size: 0.95rem;
+      }
+
+      nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(82vw, 330px);
+        height: 100vh;
+        overflow-y: auto;
+        background: var(--bg-surface);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 80px 20px 28px;
+        gap: 14px;
+        border-left: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-lg);
+        z-index: 106;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        width: 100%;
+        padding: 11px 4px;
+        border-bottom: 1px solid var(--border);
+        font-size: 1rem;
+      }
+
+      .mobile-menu-btn {
+        position: relative;
+        z-index: 110;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        justify-content: space-around;
+        gap: 8px;
+        padding: 20px 4px 4px;
+      }
+
+      .stat-item .stat-num {
+        font-size: 1.45rem;
+      }
+
+      .stat-item p {
+        font-size: 0.92rem;
+      }
+
+      .volunteer-box {
+        padding: 28px 22px;
+      }
+    }
+
+    /* ===== Fixes & accessibility additions ===== */
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: none;
+    }
+
+    html.large-text {
+      --font-scale: 1.24;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Keep focus ring visible on form controls (was removed by outline:none) */
+    .form-control:focus-visible,
+    .district-filter-select:focus-visible {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .mobile-menu-btn,
+    .modal-close {
+      cursor: pointer;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+    }
+
+    #top,
+    section[id],
+    .planner-card {
+      scroll-margin-top: 92px;
+    }
+
+    /* Result box stays in the accessibility tree so screen readers announce updates */
+    .route-result:not(.show) {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .route-result:focus {
+      outline: none;
+    }
+
+    .route-result:focus-visible {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .route-speak-wrap {
+      margin-top: 10px;
+    }
+
+    .route-speak-wrap[hidden] {
+      display: none;
+    }
+
+    /* Voice read-aloud buttons */
+    .voice-btn {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 46px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .voice-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .voice-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    body.high-contrast .voice-btn[aria-pressed="true"] {
+      color: #000000;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 auto;
+      white-space: normal;
+    }
+
+    .card-actions .voice-btn {
+      align-self: stretch;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        height: 100dvh;
+      }
+
+      .nav-wrap {
+        gap: 8px;
+      }
+
+      .logo {
+        gap: 8px;
+        font-size: 1.15rem;
+        min-width: 0;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+      }
+
+      .mobile-help-btn {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .volunteer-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-grid > *,
+    .volunteer-box > * {
+      min-width: 0;
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    }
+
+    .card {
+      min-width: 0;
+    }
+
+    .card-top {
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-wrap {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      .mobile-actions {
+        margin-left: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .card:hover,
+      .btn-primary:hover,
+      .btn-white:hover,
+      .a11y-pill-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="logo">
+        <span class="logo-icon" aria-hidden="true">J</span>
+        <span>Jolay<span style="color: var(--primary);">.uz</span></span>
+      </a>
+
+      <nav id="mainNav" aria-label="Tiykarǵı navigaciya">
+        <div class="mobile-drawer-a11y">
+          <button type="button" class="a11y-pill-btn toggle-text-btn" aria-pressed="false">A+ Úlken shrift</button>
+          <button type="button" class="a11y-pill-btn toggle-contrast-btn" aria-pressed="false">◐ Joqarı kontrast</button>
+        </div>
+
+        <a href="#orinlar">Qolaylı orınlar</a>
+        <a href="#eriktiler">Kewilliler járdemi</a>
+        <a href="#sheberler">Daromad hám xızmetler</a>
+
+        <button type="button" class="a11y-pill-btn toggle-text-btn desktop-only-control" aria-pressed="false">A+ Úlken shrift</button>
+        <button type="button" class="a11y-pill-btn toggle-contrast-btn desktop-only-control" aria-pressed="false">◐ Joqarı kontrast</button>
+
+        <button type="button" class="btn btn-primary desktop-only-control" data-open-modal="volunteerModal">+ Járdem soraw</button>
+      </nav>
+
+      <div class="mobile-actions">
+        <button type="button" class="btn btn-primary mobile-help-btn" data-open-modal="volunteerModal">+ Járdem soraw</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyudı ashıw" aria-expanded="false" aria-controls="mainNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge"><span aria-hidden="true">🇺🇿</span> Qaraqalpaqstan Sociallıq Startap Joybarı 2026</div>
+        <h1 id="heroTitle">Hár bir qádemde <span>qolaylı marshrut</span> hám isenimli járdem</h1>
+        <p class="hero-desc">
+          <strong>Jolay</strong> — múmkinshiligi sheklengen shaxslar hám olardıń shańaraqları ushın Nókis qalası hám barlıq 16 rayondaǵı panduslı orınlardı tabıw, kewilli járdemshi shaqırıw hám úyden turıp ónim/xızmet usınıp tabıs tabıw platforması.
+        </p>
+        <div class="hero-actions">
+          <a href="#orinlar" class="btn btn-primary">Qolaylı orınlardı kóriw</a>
+          <a href="#sheberler" class="btn btn-outline">Tabıs hám xızmetler</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">17</div>
+            <p>Qala hám rayon<br>tolıq qamtıwı</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <p>IT, qolónershilik<br>hám xızmet</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <p>Kewilli járdemshi<br>baylanısı</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interaktiv Marshrut Esaplawshı (17 aymaq) -->
+      <div class="planner-card">
+        <h2><span aria-hidden="true">🧭</span> Qolaylı marshrut tańlaw</h2>
+        <p class="planner-sub">Qaraqalpaqstannıń 17 aymaǵınan birin hám mútájligińizdi belgileń.</p>
+
+        <form id="routeForm">
+          <div class="form-group">
+            <label for="districtSelect">Qala yamasa rayon (17 aymaq)</label>
+            <select id="districtSelect" class="form-control">
+              <option value="Nókis qalası">1. Nókis qalası</option>
+              <option value="Ámiwdárya rayonı">2. Ámiwdárya rayonı</option>
+              <option value="Beruniy rayonı">3. Beruniy rayonı</option>
+              <option value="Bozataw rayonı">4. Bozataw rayonı</option>
+              <option value="Ellikqala rayonı">5. Ellikqala rayonı</option>
+              <option value="Kegeyli rayonı">6. Kegeyli rayonı</option>
+              <option value="Moynaq rayonı">7. Moynaq rayonı</option>
+              <option value="Nókis rayonı">8. Nókis rayonı</option>
+              <option value="Qanlıkól rayonı">9. Qanlıkól rayonı</option>
+              <option value="Qaraózek rayonı">10. Qaraózek rayonı</option>
+              <option value="Qońırat rayonı">11. Qońırat rayonı</option>
+              <option value="Shımbay rayonı">12. Shımbay rayonı</option>
+              <option value="Shomanay rayonı">13. Shomanay rayonı</option>
+              <option value="Taxtakópir rayonı">14. Taxtakópir rayonı</option>
+              <option value="Taqıyatas rayonı">15. Taqıyatas rayonı</option>
+              <option value="Tórtkúl rayonı">16. Tórtkúl rayonı</option>
+              <option value="Xojeli rayonı">17. Xojeli rayonı</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="destSelect">Baratuǵın orın túri</label>
+            <select id="destSelect" class="form-control">
+              <option value="Emlewxana / Poliklinika">Emlewxana / Poliklinika</option>
+              <option value="Mámleketlik xızmetler orayı">Mámleketlik xızmetler orayı</option>
+              <option value="Oqıw ornı / Kitapxana">Oqıw ornı / Kitapxana</option>
+              <option value="Oraylıq bazar / Sawda orayı">Oraylıq bazar / Sawda orayı</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="needSelect">Qolaylılıq talabı</label>
+            <select id="needSelect" class="form-control">
+              <option value="Arbasha ushın pandus hám keń esik">Arbasha ushın pandus hám keń esik</option>
+              <option value="Taktil jol hám dawıslı esletpe">Taktil jol hám dawıslı esletpe</option>
+              <option value="Kewilli járdemshi menen birge barıw">Kewilli járdemshi menen birge barıw</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Qolaylı marshruttı tabıw</button>
+        </form>
+
+        <div class="route-result" id="routeResult" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+        <div class="route-speak-wrap" id="routeSpeakWrap" hidden>
+          <button type="button" class="voice-btn" id="routeSpeakBtn" data-speak="route" aria-label="Dawıslap oqıw" aria-pressed="false"><span aria-hidden="true">🔊</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qolaylı Orınlar Katalogı (17 aymaq) -->
+  <section id="orinlar" aria-labelledby="placesTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="placesTitle">17 aymaq boyınsha tekserilgen qolaylı orınlar</h2>
+        <p>Qaraqalpaqstannıń hár bir qala hám rayonındaǵı pandus, lift hám arbasha ushın kiris jolı bar mákemeler kartası.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Orınlardı filtrlew">
+        <button type="button" class="filter-chip active" data-filter="all">Barlıǵı (17)</button>
+        <button type="button" class="filter-chip" data-filter="medicina">Medicina</button>
+        <button type="button" class="filter-chip" data-filter="mámleketlik">Mámleketlik xızmet</button>
+        <button type="button" class="filter-chip" data-filter="bilim">Bilimlendiriw</button>
+
+        <select id="districtCardFilter" class="district-filter-select" aria-label="Rayon boyınsha saylaw">
+          <option value="all">📍 Barlıq 17 aymaq</option>
+          <option value="Nókis qalası">Nókis qalası</option>
+          <option value="Ámiwdárya rayonı">Ámiwdárya rayonı</option>
+          <option value="Beruniy rayonı">Beruniy rayonı</option>
+          <option value="Bozataw rayonı">Bozataw rayonı</option>
+          <option value="Ellikqala rayonı">Ellikqala rayonı</option>
+          <option value="Kegeyli rayonı">Kegeyli rayonı</option>
+          <option value="Moynaq rayonı">Moynaq rayonı</option>
+          <option value="Nókis rayonı">Nókis rayonı</option>
+          <option value="Qanlıkól rayonı">Qanlıkól rayonı</option>
+          <option value="Qaraózek rayonı">Qaraózek rayonı</option>
+          <option value="Qońırat rayonı">Qońırat rayonı</option>
+          <option value="Shımbay rayonı">Shımbay rayonı</option>
+          <option value="Shomanay rayonı">Shomanay rayonı</option>
+          <option value="Taxtakópir rayonı">Taxtakópir rayonı</option>
+          <option value="Taqıyatas rayonı">Taqıyatas rayonı</option>
+          <option value="Tórtkúl rayonı">Tórtkúl rayonı</option>
+          <option value="Xojeli rayonı">Xojeli rayonı</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="placesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Kewilliler Bólimi -->
+  <section id="eriktiler" aria-labelledby="volunteerTitle">
+    <div class="container">
+      <div class="volunteer-box">
+        <div>
+          <h2 id="volunteerTitle"><span aria-hidden="true">🤝</span> Jolda jalǵız emessiz — kewilliler tayar!</h2>
+          <p>
+            Emlewxanaǵa barıwda, hújjet rásmiylestiriwde yamasa transportqa shıǵıwda kómek kerek pe? Qaraqalpaqstan jaslar awqamınıń tastıyıqlanǵan kewillileri biypul járdem kórsetedi.
+          </p>
+        </div>
+        <div class="volunteer-cta-wrap">
+          <button type="button" class="btn btn-white" data-open-modal="volunteerModal">Kewilli shaqırıw →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inklyuziv Tabıs, IT hám Sheberler Ortaqlıǵı (15 karta) -->
+  <section id="sheberler" aria-labelledby="artisansTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="artisansTitle">Inklyuziv daromad, IT hám sheberler orayı</h2>
+        <p>
+          Turmıs jaǵdayı tómengi yamasa múmkinshiligi sheklengen jerleslerimiz qolónershilik, <strong>IT hám frilans</strong>, sonday-aq <strong>onlayn oqıtıw, awıl xojalıǵı hám xızmetler</strong> arqalı úyden turıp tabıs tabıwı múmkin bolǵan 15 ámeliy baǵdar.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Daromad baǵdarların filtrlew">
+        <button type="button" class="income-chip filter-chip active" data-income="all">Barlıǵı (15)</button>
+        <button type="button" class="income-chip filter-chip" data-income="it">IT hám frilans</button>
+        <button type="button" class="income-chip filter-chip" data-income="sheberlik">Qolónershilik</button>
+        <button type="button" class="income-chip filter-chip" data-income="xizmet">Basqa tabıslı tarawlar</button>
+      </div>
+
+      <div class="cards-grid" id="artisansGrid"></div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>Jolay.uz</strong> — «Meniń baslamam — Watanım keleshegi» tańlawı ushın tayarlanǵan sociallıq startap prototipi.
+      </div>
+      <div>
+        Qaraqalpaqstan Respublikası (17 aymaq) • 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="volunteerModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close-modal="volunteerModal" aria-label="Jabıw">✕</button>
+      <h3 id="modalTitle" style="margin-bottom: 8px;">Kewilli járdemine yamasa buyırtpaǵa soraw</h3>
+      <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px;">
+        Maǵlıwmatlarıńızdı qaldırıń — jaqın aradaǵı kewilli yamasa juwaplı qánige 15 minut ishinde baylanısadı.
+      </p>
+      <form id="helpRequestForm">
+        <div class="form-group">
+          <label for="userName">Atı-jónińiz</label>
+          <input type="text" id="userName" name="name" autocomplete="name" class="form-control" placeholder="Mısalı: Aydos Qurbanov" required />
+        </div>
+        <div class="form-group">
+          <label for="userPhone">Telefon nomerińiz</label>
+          <input type="tel" id="userPhone" name="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9\s\-\(\)]{9,18}" class="form-control" placeholder="+998 90 123 45 67" required />
+        </div>
+        <div class="form-group">
+          <label for="helpNote">Qanday járdem yamasa buyırtpa kerek?</label>
+          <textarea id="helpNote" name="note" class="form-control" rows="3" placeholder="Mısalı: Erteń saat 10:00 de Nókis qalalıq poliklinikaǵa barıwǵa járdem kerek" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sorawdı jiberiw</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="sr-only" id="resultsAnnounce" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(function () {
+    "use strict";
+
+    const placesData = [
+      {
+        name: "Respublikalıq kóp tarmaqlı medicina orayı",
+        district: "Nókis qalası",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "98% Qolaylı",
+        features: ["Keń pandus", "Lift bar", "Arbasha beriledi", "Náwbetshi kewilli"]
+      },
+      {
+        name: "Ámiwdárya rayonlıq Mámleketlik xızmetler orayı",
+        district: "Ámiwdárya rayonı",
+        category: "mámleketlik",
+        categoryLabel: "Mámleketlik xızmet",
+        score: "94% Qolaylı",
+        features: ["Pandus", "1-qabat xızmeti", "Taktil jol"]
+      },
+      {
+        name: "Beruniy rayonlıq jaslar hám bilim orayı",
+        district: "Beruniy rayonı",
+        category: "bilim",
+        categoryLabel: "Bilimlendiriw",
+        score: "91% Qolaylı",
+        features: ["Pandus", "Inklyuziv kompyuter klassı"]
+      },
+      {
+        name: "Bozataw rayonlıq oraylıq poliklinikası",
+        district: "Bozataw rayonı",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "93% Qolaylı",
+        features: ["Jańa pandus", "Keń kiris esigi", "Járdemshi xızmetker"]
+      },
+      {
+        name: "Ellikqala rayonlıq Mámleketlik xızmetler orayı",
+        district: "Ellikqala rayonı",
+        category: "mámleketlik",
+        categoryLabel: "Mámleketlik xızmet",
+        score: "95% Qolaylı",
+        features: ["Tómengi áynekshe", "Arbasha jolı", "Avtoturaq"]
+      },
+      {
+        name: "Kegeyli rayonlıq málimleme-kitapxana orayı",
+        district: "Kegeyli rayonı",
+        category: "bilim",
+        categoryLabel: "Bilimlendiriw",
+        score: "92% Qolaylı",
+        features: ["Pandus", "Audio kitaplar", "Keń oqıw zalı"]
+      },
+      {
+        name: "Moynaq rayonlıq oraylıq emlewxanası",
+        district: "Moynaq rayonı",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "94% Qolaylı",
+        features: ["Pandus", "Arbasha beriledi", "Keń dáliz"]
+      },
+      {
+        name: "Nókis rayonı Mámleketlik xızmetler orayı",
+        district: "Nókis rayonı",
+        category: "mámleketlik",
+        categoryLabel: "Mámleketlik xızmet",
+        score: "95% Qolaylı",
+        features: ["1-qabat xızmeti", "Pandus", "Taktil belgiler"]
+      },
+      {
+        name: "Qanlıkól rayonlıq oraylıq poliklinikası",
+        district: "Qanlıkól rayonı",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "91% Qolaylı",
+        features: ["Pandus", "Náwbetshi kewilli", "Qolaylı hájetxana"]
+      },
+      {
+        name: "Qaraózek rayonlıq jaslar orayı hám kitapxanası",
+        district: "Qaraózek rayonı",
+        category: "bilim",
+        categoryLabel: "Bilimlendiriw",
+        score: "92% Qolaylı",
+        features: ["Pandus", "Inklyuziv dógerek", "Keń esik"]
+      },
+      {
+        name: "Qońırat rayonı Mámleketlik xızmetler orayı",
+        district: "Qońırat rayonı",
+        category: "mámleketlik",
+        categoryLabel: "Mámleketlik xızmet",
+        score: "95% Qolaylı",
+        features: ["1-qabat xızmeti", "Pandus", "Járdemshi xızmetker"]
+      },
+      {
+        name: "Shımbay rayonlıq oraylıq emlewxanası",
+        district: "Shımbay rayonı",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "92% Qolaylı",
+        features: ["Jańa pandus", "Keń dáliz", "Avtoturaq orını"]
+      },
+      {
+        name: "Shomanay rayonlıq Mámleketlik xızmetler orayı",
+        district: "Shomanay rayonı",
+        category: "mámleketlik",
+        categoryLabel: "Mámleketlik xızmet",
+        score: "93% Qolaylı",
+        features: ["Pandus", "1-qabat qabıllaw", "Taktil jol"]
+      },
+      {
+        name: "Taxtakópir rayonlıq oraylıq emlewxanası",
+        district: "Taxtakópir rayonı",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "91% Qolaylı",
+        features: ["Pandus", "Arbasha ushın kiris", "Járdemshi xızmetker"]
+      },
+      {
+        name: "Taqıyatas rayonlıq málimleme-kitapxana orayı",
+        district: "Taqıyatas rayonı",
+        category: "bilim",
+        categoryLabel: "Bilimlendiriw",
+        score: "94% Qolaylı",
+        features: ["Pandus", "Brayl ádebiyatlar", "Audio zal"]
+      },
+      {
+        name: "Tórtkúl rayonlıq Mámleketlik xızmetler orayı",
+        district: "Tórtkúl rayonı",
+        category: "mámleketlik",
+        categoryLabel: "Mámleketlik xızmet",
+        score: "96% Qolaylı",
+        features: ["Keń pandus", "Tómengi áynekshe", "Avtoturaq"]
+      },
+      {
+        name: "Xojeli rayonlıq kóp tarmaqlı poliklinikası",
+        district: "Xojeli rayonı",
+        category: "medicina",
+        categoryLabel: "Medicina",
+        score: "95% Qolaylı",
+        features: ["Lift bar", "Pandus", "Arbasha beriledi"]
+      }
+    ];
+
+    const artisansData = [
+      {
+        title: "Ápiwayı veb-sayt hám landing page jaratıw",
+        type: "it",
+        typeLabel: "IT hám frilans",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Jergilikli kárxanalar hám dúkanlar ushın tez ashılatuǵın veb-betlerdi úyden islep tapsırıw.",
+        price: "350 000 sumdan"
+      },
+      {
+        title: "Telegram-bot sazlaw hám avtomatlashtırıw",
+        type: "it",
+        typeLabel: "IT hám frilans",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Buyırtpa qabıllaw, soraw-juwap hám xabarlandırıw botların islep shıǵıw xızmeti.",
+        price: "250 000 sumdan"
+      },
+      {
+        title: "Grafikalıq dizayn, logotip hám SMM posterler",
+        type: "it",
+        typeLabel: "IT hám frilans",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Sociallıq tarmaqlar ushın vizitka, afisha hám reklama posterlerin tayarlaw.",
+        price: "80 000 sumdan"
+      },
+      {
+        title: "Maǵlıwmatlardı kirgiziw, Excel hám kataloglar",
+        type: "it",
+        typeLabel: "IT hám frilans",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Keste, ónimler bazası hám hújjetlerdi anıq, qátesiz elektron formatqa túsiriw.",
+        price: "120 000 sumdan"
+      },
+      {
+        title: "Tekst jazıw, awdarma hám qaraqalpaqsha redaktorlaw",
+        type: "it",
+        typeLabel: "IT hám frilans",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Maqala, sayt teksti hám prezentaciyalardı qaraqalpaq/ózbek tillerinde redaktorlaw.",
+        price: "60 000 sumdan"
+      },
+      {
+        title: "Qaraqalpaq milliy kesteli sumka",
+        type: "sheberlik",
+        typeLabel: "Qolónershilik",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Taza paxta gezlemeden qol menen tigilgen milliy naǵıslı sumka.",
+        price: "140 000 sum"
+      },
+      {
+        title: "Aǵash oymawı — shańaraq sawǵası",
+        type: "sheberlik",
+        typeLabel: "Qolónershilik",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Tábiyǵıy aǵashtan islengen qaraqalpaq úyi kórinisindegi estelik buyım.",
+        price: "185 000 sum"
+      },
+      {
+        title: "Toqılǵan jún shalı hám paypaq",
+        type: "sheberlik",
+        typeLabel: "Qolónershilik",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Qıs máwsimi ushın ıssı, jumsaq hám tábiyǵıy júnnen toqılǵan ónim.",
+        price: "95 000 sum"
+      },
+      {
+        title: "Milliy quraq kórpe hám jasdıq tısları",
+        type: "sheberlik",
+        typeLabel: "Qolónershilik",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Úy shárayatında tigilgen dástúriy quraq úlgisindegi shańaraqlıq ónim.",
+        price: "220 000 sum"
+      },
+      {
+        title: "Gúlalshılıq ıdıs hám dekorativ gúze",
+        type: "sheberlik",
+        typeLabel: "Qolónershilik",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Jergilikli saz topıraqtan qolda jasalǵan milliy naǵıslı ıdıs.",
+        price: "110 000 sum"
+      },
+      {
+        title: "Onlayn repetitorlıq (inglis tili, matematika, kompyuter)",
+        type: "xizmet",
+        typeLabel: "Onlayn bilim",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Oqıwshılar menen Zoom/Telegram arqalı aralıqtan sabaq ótiw xızmeti.",
+        price: "50 000 sum / sabaq"
+      },
+      {
+        title: "Úy shárayatında kóshet hám bólme gúlleri",
+        type: "xizmet",
+        typeLabel: "Agro hám gúller",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Háwli hám úy ishine arnalǵan kóshetler, gúller hám kútim másláháti.",
+        price: "35 000 sumdan"
+      },
+      {
+        title: "Ápiwayı buxgalteriya hám esap-sanaq járdemi",
+        type: "xizmet",
+        typeLabel: "Esap-sanaq",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Kishi isbilermenlerge kiris-shıǵıs esabın júrgiziwde onlayn járdem.",
+        price: "200 000 sum / ay"
+      },
+      {
+        title: "Úyde tayarlanǵan milliy tábiyǵıy ónimler",
+        type: "xizmet",
+        typeLabel: "Azıq-awqat",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Taza úy ónimleri hám quritılǵan miywe/kók-ónim aralaspaları.",
+        price: "75 000 sumdan"
+      },
+      {
+        title: "Onlayn klientke xızmet hám buyırtpa operatorı",
+        type: "xizmet",
+        typeLabel: "Xızmet kórsetiw",
+        author: "Роман.К (Nókis qalası)",
+        desc: "Dúkan hám xızmetlerge telefon/chat arqalı buyırtpalardı qabıllaw.",
+        price: "1 500 000 sum / ay"
+      }
+    ];
+
+    /* ---------- helpers ---------- */
+    const $ = (sel, root) => (root || document).querySelector(sel);
+    const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+
+    function safeSet(key, value) {
+      try { localStorage.setItem(key, value); } catch (_) {}
+    }
+
+    /* ---------- screen-reader announcements & toast ---------- */
+    const announceEl = $("#resultsAnnounce");
+    let announceTimer;
+
+    function announce(msg) {
+      clearTimeout(announceTimer);
+      announceEl.textContent = "";
+      announceTimer = setTimeout(() => { announceEl.textContent = msg; }, 60);
+    }
+
+    const toast = $("#toast");
+    let toastTimer;
+    let toastClearTimer;
+
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      clearTimeout(toastClearTimer);
+      toast.textContent = msg;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+        toastClearTimer = setTimeout(() => { toast.textContent = ""; }, 400);
+      }, 3200);
+    }
+
+    /* ---------- voice (Web Speech API) ---------- */
+    const VOICE_LABEL = "Dawıslap oqıw";
+    const speechSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+    let speakingBtn = null;
+
+    function pickVoice() {
+      let voices = [];
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (_) {}
+      const order = ["kaa", "uz", "kk", "tr", "ru"];
+      for (const code of order) {
+        const v = voices.find(x => (x.lang || "").toLowerCase().replace("_", "-").startsWith(code));
+        if (v) return v;
+      }
+      return null;
+    }
+
+    function stopSpeaking() {
+      if (!speechSupported) return;
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      if (speakingBtn) {
+        speakingBtn.setAttribute("aria-pressed", "false");
+        speakingBtn = null;
+      }
+    }
+
+    function speak(text, btn) {
+      if (!speechSupported) return;
+      const wasSame = speakingBtn === btn;
+      stopSpeaking();
+      if (wasSame) return;
+
+      const utter = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " ").trim());
+      const voice = pickVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+      } else {
+        utter.lang = "uz-UZ";
+      }
+      utter.rate = 0.95;
+
+      const done = () => {
+        if (speakingBtn === btn) {
+          btn.setAttribute("aria-pressed", "false");
+          speakingBtn = null;
+        }
+      };
+      utter.onend = done;
+      utter.onerror = done;
+
+      speakingBtn = btn;
+      btn.setAttribute("aria-pressed", "true");
+      try { window.speechSynthesis.speak(utter); } catch (_) { done(); }
+    }
+
+    function voiceButtonHTML(kind, index) {
+      if (!speechSupported) return "";
+      return `<button type="button" class="voice-btn" data-speak="${kind}" data-index="${index}" aria-label="${VOICE_LABEL}" aria-pressed="false"><span aria-hidden="true">🔊</span></button>`;
+    }
+
+    /* ---------- places catalogue ---------- */
+    const placesGrid = $("#placesGrid");
+    const districtCardFilter = $("#districtCardFilter");
+    const categoryChips = $$(".filter-chip[data-filter]");
+    let currentCategoryFilter = "all";
+    let currentDistrictFilter = "all";
+
+    function categoryLabelFor(cat) {
+      const hit = placesData.find(p => p.category === cat);
+      return hit ? hit.categoryLabel : "";
+    }
+
+    function filteredPlaces() {
+      return placesData.filter(item => {
+        const matchCat = currentCategoryFilter === "all" || item.category === currentCategoryFilter;
+        const matchDist = currentDistrictFilter === "all" || item.district === currentDistrictFilter;
+        return matchCat && matchDist;
+      });
+    }
+
+    function renderPlaces(announceResult) {
+      stopSpeaking();
+      const filtered = filteredPlaces();
+
+      if (filtered.length === 0) {
+        placesGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 24px 0;">Tańlanǵan filtr boyınsha orın tabılmadı. «Barlıǵı» túymesin basıń.</p>`;
+      } else {
+        placesGrid.innerHTML = filtered.map(place => {
+          const idx = placesData.indexOf(place);
+          return `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${escapeHTML(place.categoryLabel)}</span>
+              <span class="score-pill">${escapeHTML(place.score)}</span>
+            </div>
+            <h3>${escapeHTML(place.name)}</h3>
+            <div class="card-loc"><span aria-hidden="true">📍</span> ${escapeHTML(place.district)}</div>
+            <ul class="features-list" style="list-style: none;">
+              ${place.features.map(f => `<li class="feat-badge"><span aria-hidden="true">✓</span> ${escapeHTML(f)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-footer-action card-actions">
+            <button type="button" class="btn btn-outline" data-action="route" data-index="${idx}">
+              Marshruttı belgilew
+            </button>
+            ${voiceButtonHTML("place", idx)}
+          </div>
+        </article>
+      `;
+        }).join("");
+      }
+
+      if (announceResult) {
+        const parts = [];
+        if (currentCategoryFilter !== "all") parts.push(categoryLabelFor(currentCategoryFilter));
+        if (currentDistrictFilter !== "all") parts.push(currentDistrictFilter);
+        if (parts.length === 0) parts.push("Barlıǵı");
+        announce(parts.join(" · ") + ": " + filtered.length);
+      }
+    }
+
+    function placeSpeech(place) {
+      return [place.name, place.categoryLabel, place.district, place.score, place.features.join(", ")].join(". ") + ".";
+    }
+
+    placesGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const place = placesData[Number(btn.dataset.index)];
+      if (!place) return;
+      if (btn.dataset.action === "route") {
+        selectPlaceForRoute(place);
+      } else if (btn.dataset.speak === "place") {
+        speak(placeSpeech(place), btn);
+      }
+    });
+
+    /* ---------- artisans / income ---------- */
+    const artisansGrid = $("#artisansGrid");
+    const incomeChips = $$(".income-chip");
+    let currentIncomeFilter = "all";
+
+    function renderArtisans(announceResult) {
+      stopSpeaking();
+      const filtered = currentIncomeFilter === "all"
+        ? artisansData
+        : artisansData.filter(item => item.type === currentIncomeFilter);
+
+      artisansGrid.innerHTML = filtered.map(item => {
+        const idx = artisansData.indexOf(item);
+        return `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${escapeHTML(item.typeLabel)}</span>
+              <span class="score-pill">100% Avtorǵa</span>
+            </div>
+            <h3>${escapeHTML(item.title)}</h3>
+            <div class="card-loc"><span aria-hidden="true">👤</span> Avtor: ${escapeHTML(item.author)}</div>
+            <p>${escapeHTML(item.desc)}</p>
+          </div>
+          <div class="card-footer-action">
+            <div class="artisan-price">${escapeHTML(item.price)}</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" data-action="order" data-index="${idx}">
+                Buyırtpa beriw
+              </button>
+              ${voiceButtonHTML("artisan", idx)}
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+
+      if (announceResult) {
+        const activeChip = incomeChips.find(c => c.dataset.income === currentIncomeFilter);
+        const label = currentIncomeFilter === "all" ? "Barlıǵı" : (activeChip ? activeChip.textContent.trim() : "");
+        announce(label + ": " + filtered.length);
+      }
+    }
+
+    function artisanSpeech(item) {
+      return [item.title, item.typeLabel, item.author, item.desc, item.price].join(". ") + ".";
+    }
+
+    artisansGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const item = artisansData[Number(btn.dataset.index)];
+      if (!item) return;
+      if (btn.dataset.action === "order") {
+        orderArtisan(item.title, item.typeLabel);
+      } else if (btn.dataset.speak === "artisan") {
+        speak(artisanSpeech(item), btn);
+      }
+    });
+
+    /* ---------- filters (with aria-pressed) ---------- */
+    function syncPressed(chips, activeBtn) {
+      chips.forEach(b => {
+        const on = b === activeBtn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    categoryChips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        syncPressed(categoryChips, btn);
+        currentCategoryFilter = btn.dataset.filter;
+        renderPlaces(true);
+      });
+    });
+
+    incomeChips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        syncPressed(incomeChips, btn);
+        currentIncomeFilter = btn.dataset.income;
+        renderArtisans(true);
+      });
+    });
+
+    districtCardFilter.addEventListener("change", (e) => {
+      currentDistrictFilter = e.target.value;
+      renderPlaces(true);
+    });
+
+    /* ---------- route planner ---------- */
+    const routeForm = $("#routeForm");
+    const routeResult = $("#routeResult");
+    const routeSpeakWrap = $("#routeSpeakWrap");
+    const routeSpeakBtn = $("#routeSpeakBtn");
+    const districtSelect = $("#districtSelect");
+    const destSelect = $("#destSelect");
+    const needSelect = $("#needSelect");
+    let routeSpeech = "";
+
+    const CATEGORY_BY_DEST = {
+      "Emlewxana / Poliklinika": "medicina",
+      "Mámleketlik xızmetler orayı": "mámleketlik",
+      "Oqıw ornı / Kitapxana": "bilim"
+    };
+    const DEST_BY_CATEGORY = {
+      "medicina": "Emlewxana / Poliklinika",
+      "mámleketlik": "Mámleketlik xızmetler orayı",
+      "bilim": "Oqıw ornı / Kitapxana"
+    };
+
+    function showRoute(html, speechText) {
+      routeResult.innerHTML = html;
+      routeResult.classList.add("show");
+      routeSpeech = speechText;
+      if (speechSupported) routeSpeakWrap.hidden = false;
+      stopSpeaking();
+    }
+
+    routeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const district = districtSelect.value;
+      const dest = destSelect.value;
+      const need = needSelect.value;
+      const match = placesData.find(p => p.district === district && p.category === CATEGORY_BY_DEST[dest]);
+
+      let html = `
+        <strong><span aria-hidden="true">✅</span> Qolaylı marshrut tayar (${escapeHTML(district)}):</strong><br>
+        <span aria-hidden="true">• </span><b>Baǵdar:</b> ${escapeHTML(dest)}<br>
+        <span aria-hidden="true">• </span><b>Qolaylılıq:</b> ${escapeHTML(need)} boyınsha tekserilgen kiris jolı bar.<br>`;
+      if (match) {
+        html += `
+        <span aria-hidden="true">• </span><b>Tańlanǵan mákeme:</b> ${escapeHTML(match.name)}<br>`;
+      }
+      html += `
+        <span aria-hidden="true">• </span><b>Usınıs:</b> Oraylıq kóshe boylap tómen bosaǵalı avtobus yamasa sociallıq taksi qolaylı.
+      `;
+
+      const speech = [
+        `Qolaylı marshrut tayar (${district}).`,
+        `Baǵdar: ${dest}.`,
+        `Qolaylılıq: ${need} boyınsha tekserilgen kiris jolı bar.`,
+        match ? `Tańlanǵan mákeme: ${match.name}.` : "",
+        "Usınıs: Oraylıq kóshe boylap tómen bosaǵalı avtobus yamasa sociallıq taksi qolaylı."
+      ].filter(Boolean).join(" ");
+
+      showRoute(html, speech);
+      routeResult.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+
+    function selectPlaceForRoute(place) {
+      districtSelect.value = place.district;
+      if (DEST_BY_CATEGORY[place.category]) destSelect.value = DEST_BY_CATEGORY[place.category];
+
+      const html = `
+        <strong><span aria-hidden="true">📍</span> Tańlanǵan mákeme: ${escapeHTML(place.name)}</strong><br>
+        <span aria-hidden="true">• </span><b>Aymaq:</b> ${escapeHTML(place.district)}<br>
+        <span aria-hidden="true">• </span><b>Jaǵdayı:</b> Pandus hám qolaylı kiris jolı tastıyıqlanǵan. Kewilli járdemi qoljetimli.
+      `;
+      const speech = `Tańlanǵan mákeme: ${place.name}. Aymaq: ${place.district}. Jaǵdayı: Pandus hám qolaylı kiris jolı tastıyıqlanǵan. Kewilli járdemi qoljetimli.`;
+
+      showRoute(html, speech);
+      $(".planner-card").scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "auto" : "smooth" });
+      routeResult.focus({ preventScroll: true });
+      showToast("Mákeme marshrut paneline tańlandı!");
+    }
+
+    if (speechSupported) {
+      routeSpeakBtn.addEventListener("click", () => speak(routeSpeech, routeSpeakBtn));
+    } else {
+      routeSpeakWrap.remove();
+    }
+
+    /* ---------- accessibility toggles (persisted) ---------- */
+    const toggleTextBtns = $$(".toggle-text-btn");
+    const toggleContrastBtns = $$(".toggle-contrast-btn");
+
+    function syncA11yButtons() {
+      const textActive = document.body.classList.contains("large-text");
+      const contrastActive = document.body.classList.contains("high-contrast");
+
+      toggleTextBtns.forEach(btn => {
+        btn.classList.toggle("active", textActive);
+        btn.setAttribute("aria-pressed", String(textActive));
+        btn.textContent = textActive ? "A+ Úlken shrift (Qosıq)" : "A+ Úlken shrift";
+      });
+
+      toggleContrastBtns.forEach(btn => {
+        btn.classList.toggle("active", contrastActive);
+        btn.setAttribute("aria-pressed", String(contrastActive));
+        btn.textContent = contrastActive ? "◐ Joqarı kontrast (Qosıq)" : "◐ Joqarı kontrast";
+      });
+    }
+
+    if (safeGet("jolay_large_text") === "1") {
+      document.body.classList.add("large-text");
+      document.documentElement.classList.add("large-text");
+    }
+    if (safeGet("jolay_high_contrast") === "1") document.body.classList.add("high-contrast");
+
+    toggleTextBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const active = document.body.classList.toggle("large-text");
+        document.documentElement.classList.toggle("large-text", active);
+        safeSet("jolay_large_text", active ? "1" : "0");
+        syncA11yButtons();
+        showToast(active ? "Úlken shrift rejimi qosıldı" : "Ádettegi shrift rejimi qaytarıldı");
+      });
+    });
+
+    toggleContrastBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const active = document.body.classList.toggle("high-contrast");
+        safeSet("jolay_high_contrast", active ? "1" : "0");
+        syncA11yButtons();
+        showToast(active ? "Joqarı kontrast rejimi qosıldı" : "Ádettegi reń rejimi qaytarıldı");
+      });
+    });
+
+    /* ---------- mobile drawer ---------- */
+    const mobileMenuBtn = $("#mobileMenuBtn");
+    const mainNav = $("#mainNav");
+    const navBackdrop = $(".nav-backdrop");
+    const mobileMQ = window.matchMedia("(max-width: 768px)");
+    const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    function isMenuOpen() {
+      return mainNav.classList.contains("open");
+    }
+
+    function setMobileMenu(open, returnFocus) {
+      mainNav.classList.toggle("open", open);
+      navBackdrop.classList.toggle("open", open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileMenuBtn.setAttribute("aria-label", open ? "Jabıw" : "Menyudı ashıw");
+      mobileMenuBtn.textContent = open ? "✕" : "☰";
+      if (open) {
+        const first = $$(FOCUSABLE, mainNav).find(el => el.offsetParent !== null);
+        if (first) first.focus();
+      } else if (returnFocus) {
+        mobileMenuBtn.focus();
+      }
+    }
+
+    mobileMenuBtn.addEventListener("click", () => setMobileMenu(!isMenuOpen(), true));
+    navBackdrop.addEventListener("click", () => setMobileMenu(false, true));
+    $$("a", mainNav).forEach(link => link.addEventListener("click", () => setMobileMenu(false, false)));
+
+    const onViewportChange = () => { if (!mobileMQ.matches && isMenuOpen()) setMobileMenu(false, false); };
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", onViewportChange);
+    else if (mobileMQ.addListener) mobileMQ.addListener(onViewportChange);
+
+    /* ---------- modal (focus management) ---------- */
+    let lastFocused = null;
+    const inertTargets = () => $$("header, main, footer");
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      if (isMenuOpen()) setMobileMenu(false, false);
+      lastFocused = document.activeElement;
+      modal.classList.add("open");
+      inertTargets().forEach(el => { el.inert = true; });
+      document.body.style.overflow = "hidden";
+      const target = $("input, textarea, select", modal) || $(FOCUSABLE, modal);
+      if (target) target.focus();
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal || !modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      inertTargets().forEach(el => { el.inert = false; });
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function" && document.contains(lastFocused)) {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    }
+
+    function openModalEl() {
+      return $(".modal-backdrop.open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const opener = e.target.closest("[data-open-modal]");
+      if (opener) { openModal(opener.dataset.openModal); return; }
+      const closer = e.target.closest("[data-close-modal]");
+      if (closer) { closeModal(closer.dataset.closeModal); return; }
+      if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+        closeModal(e.target.id);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const modal = openModalEl();
+
+      if (e.key === "Escape") {
+        if (modal) { closeModal(modal.id); e.preventDefault(); return; }
+        if (isMenuOpen()) { setMobileMenu(false, true); e.preventDefault(); return; }
+        stopSpeaking();
+        return;
+      }
+
+      if (e.key === "Tab" && modal) {
+        const items = $$(FOCUSABLE, modal).filter(el => el.offsetParent !== null);
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /* ---------- help request form ---------- */
+    const helpForm = $("#helpRequestForm");
+
+    helpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        name: $("#userName").value.trim(),
+        phone: $("#userPhone").value.trim(),
+        note: $("#helpNote").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      try {
+        const list = JSON.parse(safeGet("jolay_requests") || "[]");
+        list.push(entry);
+        safeSet("jolay_requests", JSON.stringify(list));
+      } catch (_) {}
+
+      closeModal("volunteerModal");
+      helpForm.reset();
+      showToast("Sorawıńız qabıl etildi! Kewilli járdemshi jaqın arada baylanısadı.");
+    });
+
+    function orderArtisan(title, typeLabel) {
+      $("#helpNote").value = `[${typeLabel}] baǵdarına buyırtpa: "${title}"`;
+      openModal("volunteerModal");
+    }
+
+    syncPressed(categoryChips, categoryChips.find(b => b.dataset.filter === "all"));
+    syncPressed(incomeChips, incomeChips.find(b => b.dataset.income === "all"));
+    renderPlaces(false);
+    renderArtisans(false);
+    syncA11yButtons();
+
+    if (!speechSupported) {
+      $$("[data-speak]").forEach(el => el.remove());
+    }
+  })();
+
+  </script>
+</body>
+</html>
